@@ -1,0 +1,10 @@
+[submodule "deps/splash2-riscv"]
+	path = deps/splash2-riscv
+	url = https://github.com/ChrisYzcc/splash2-riscv.git
+[submodule "qemu"]
+	path = deps/qemu
+	url = https://github.com/zzQGyy/qemu.git
+[submodule "deps/linux"]
+	path = deps/linux
+	url = https://github.com/OpenXiangShan/riscv-linux.git
+	shallow = true

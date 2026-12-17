@@ -1,0 +1,31 @@
+diff --git a/fmm/src/fmm.C b/fmm/src/fmm.C
+index f98dc66..692ed4d 100644
+--- a/fmm/src/fmm.C
++++ b/fmm/src/fmm.C
+@@ -142,10 +142,6 @@ main (int argc, char *argv[])
+    InitExpTables();
+    CreateDistribution(Cluster, Model);
+ 
+-#ifdef ENABLE_PARSEC_HOOKS
+-   __parsec_roi_begin();
+-#endif
+-
+    //for (i = 1; i < Number_Of_Processors; i++) {
+       CREATE(ParallelExecute, Number_Of_Processors);
+    //}
+@@ -190,6 +186,15 @@ ParallelExecute ()
+      G_Memory->id++;
+    UNLOCK(G_Memory->count_lock);   
+ 
++   /* Start profiling after both worker harts have joined the team. */
++   BARRIER(G_Memory->synch, Number_Of_Processors);
++   if (my_id == 0) {
++#ifdef ENABLE_PARSEC_HOOKS
++     __parsec_roi_begin();
++#endif
++   }
++   BARRIER(G_Memory->synch, Number_Of_Processors);
++
+ /* POSSIBLE ENHANCEMENT:  Here is where one might pin processes to
+    processors to avoid migration */
+ 

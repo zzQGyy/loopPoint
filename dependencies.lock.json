@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "repositories": {
+    "splash2": {
+      "url": "https://github.com/ChrisYzcc/splash2-riscv.git",
+      "commit": "9f12c483bc0df09cfb783b847e48f63eaaa9219e",
+      "path": "deps/splash2-riscv"
+    },
+    "qemu": {
+      "url": "https://github.com/zzQGyy/qemu.git",
+      "commit": "e3734c9524e2657cf33a1ba5fd8337e2faf79a7b",
+      "path": "deps/qemu",
+      "branch_reference": "fix/looppoint-thread-local-lru"
+    },
+    "linux": {
+      "url": "https://github.com/OpenXiangShan/riscv-linux.git",
+      "commit": "5697d159afef8c475f13a0b7b85f09bd4578106c",
+      "path": "deps/linux",
+      "tag_reference": "v6.6.30",
+      "shallow": true
+    }
+  },
+  "fmm_roi_patch": {
+    "path": "patches/fmm-team-ready-roi.diff",
+    "sha256": "d160ff9f0d31ce560da89864576a6b9274039f076b1e7167ba20b220522fe555"
+  },
+  "rootfs_capacity_bytes": 14800896,
+  "frozen": {
+    "fft": {
+      "rootfs.cpio": "f28c2ce8e04725f9f5142eb236ce8647f038d2b0d20fbd70ba907dcbc06ec859",
+      "kernel.Image": "80d16bc42a1ba4b95a09fd338c36f8fa9a85b38b3123cad57c2efe84282858ea",
+      "firmware.bin": "bf292ac0f1a316a0276ac7babc1cfb6728a3017751cfba6e843b982a61128cc0",
+      "image.json": "6f304eeeb73d8d3fe088e5b848fcedffb701d5d6190ea6fc39bd975801c31078"
+    },
+    "fmm": {
+      "rootfs.cpio": "38cfc1041d65cb23af26751a43ae8e350bcbadd48519ce909ca939ee75bf5254",
+      "kernel.Image": "68de9321a5eca56a6a7251e9f265bfcd941158b261ae6bc72d78a83f74c3570b",
+      "firmware.bin": "74106bcfb94d4bdfec4d06354f1e71934d52f256454208072f14df2492b02e63",
+      "image.json": "9d018ade455a8b4a8aea25c83d1b975be4176bdf87975ccc49041bd57d58c802"
+    }
+  },
+  "dependency_archives": {
+    "libtool-bin_2.4.7-7build1_amd64.deb": "23959c8be74b4433d635c76e61a6c4bb62f10d3899362598c53173e8e57c0f8a"
+  },
+  "reference_compiler": "riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+  "image_scope": "Application and optional Linux source builds with frozen boot-firmware and rootfs launcher templates",
+  "linux_kernel": {
+    "repository": "https://github.com/OpenXiangShan/riscv-linux.git",
+    "canonical_repository": "https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git",
+    "tag": "v6.6.30",
+    "commit": "5697d159afef8c475f13a0b7b85f09bd4578106c",
+    "archive_url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.6.30.tar.xz",
+    "archive_sha256": "b66a5b863b0f8669448b74ca83bd641a856f164b29956e539bbcb5fdeeab9cc6",
+    "allconfig": "configs/kernel/linux-6.6.30.allconfig",
+    "allconfig_sha256": "6adb9ad2987fd94f73864e48d3f21dc72abbeb980d57f13278d9d202f0642048",
+    "reference_auto_conf": "/nfs/home/share/liqianruo/gcpt-debug-20240612/linux-6.6.30/include/config/auto.conf",
+    "reference_auto_conf_sha256": "3945a7537879d9d49f80c7473feb622fefb40e03c6ab4cee54428b73f55f2df3",
+    "reference_vmlinux": "/nfs/home/share/liqianruo/parsec-workloads-raw/vmlinux",
+    "source_tree_comparison": "81717 archive-owned regular files identical to surviving original linux-6.6.30 tree",
+    "compiler_version": "riscv64-unknown-linux-gnu-gcc (gc891d8dc23e) 13.2.0",
+    "linker_version": "GNU ld (GNU Binutils) 2.42",
+    "scope": "Kernel built from public release source; frozen boot firmware, rootfs userspace and launcher retained"
+  }
+}
